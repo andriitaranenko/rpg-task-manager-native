@@ -9,6 +9,8 @@ import {
 import { useForm } from 'react-hook-form';
 import { AddTodoBottomSheet } from './AddTodoBottomSheet';
 import { CustomButton } from '../../shared/components/CustomButton';
+import { useTheme } from '../../shared/hooks/useTheme';
+import { COLORS } from '../../shared/styles/consts';
 
 export interface Todo {
   id: string;
@@ -31,6 +33,33 @@ const initialTodos: Todo[] = [
 let nextId = initialTodos.length;
 
 function Todo({ item, removeTodo }: TodoProps) {
+  const theme = useTheme();
+
+  const styles = StyleSheet.create({
+    item: {
+      padding: 16,
+      marginBottom: 8,
+      backgroundColor: theme.cardBg,
+      boxShadow: theme.shadowColor,
+      borderRadius: 8,
+      display: 'flex',
+      flexDirection: 'row',
+      justifyContent: 'space-between',
+      alignItems: 'flex-start',
+    },
+    itemContent: {
+      display: 'flex',
+      flexDirection: 'column',
+      flexGrow: 1,
+      flexShrink: 1,
+      rowGap: 4,
+    },
+    removeButton: {
+      color: COLORS.textLight,
+      fontSize: 16,
+    },
+  });
+
   return (
     <View style={styles.item}>
       <View style={styles.itemContent}>
@@ -39,7 +68,7 @@ function Todo({ item, removeTodo }: TodoProps) {
       </View>
 
       <TouchableOpacity onPress={() => removeTodo(item)}>
-        <Text style={styles.removeButton}>x</Text>
+        <Text style={[styles.removeButton]}>x</Text>
       </TouchableOpacity>
     </View>
   );
@@ -48,6 +77,76 @@ function Todo({ item, removeTodo }: TodoProps) {
 export function TodoList({}: TodoListProps): ReactNode {
   const [todos, setTodos] = useState<Todo[]>([...initialTodos]);
   const [bottomSheetOpened, setBottomSheetOpened] = useState(false);
+  const theme = useTheme();
+
+  const styles = StyleSheet.create({
+    container: {
+      flex: 1, // full screen
+      padding: 16,
+      display: 'flex',
+      flexDirection: 'column',
+      justifyContent: 'space-between',
+    },
+    header: {
+      display: 'flex',
+      flexDirection: 'row',
+      justifyContent: 'space-between',
+      width: '100%',
+      alignItems: 'center',
+      marginBottom: 16,
+
+      fontSize: 24,
+      fontWeight: 'bold',
+      textAlign: 'center',
+    },
+    headerAddButton: {
+      display: 'flex',
+      alignItems: 'center',
+      justifyContent: 'center',
+      borderRadius: 100,
+      backgroundColor: COLORS.buttonPrimary,
+      width: 32,
+      height: 32,
+    },
+    headerAddButtonText: {
+      fontSize: 20,
+      fontWeight: 'bold',
+      color: COLORS.buttonPrimaryText,
+    },
+    heading: {
+      fontSize: 24,
+      fontWeight: 'bold',
+      textAlign: 'center',
+      color: theme.textColor,
+    },
+    headingDark: {
+      color: '#eee',
+    },
+    list: {
+      flex: 1,
+    },
+    item: {
+      padding: 16,
+      marginBottom: 8,
+      backgroundColor: theme.backgroundColor,
+      borderRadius: 8,
+      display: 'flex',
+      flexDirection: 'row',
+      justifyContent: 'space-between',
+      alignItems: 'flex-start',
+    },
+    itemContent: {
+      display: 'flex',
+      flexDirection: 'column',
+      flexGrow: 1,
+      flexShrink: 1,
+      rowGap: 4,
+    },
+    removeButton: {
+      color: '#222',
+      fontSize: 16,
+    },
+  });
 
   const {
     control,
@@ -98,7 +197,7 @@ export function TodoList({}: TodoListProps): ReactNode {
 
       <View style={styles.header}>
         <View />
-        <Text style={styles.heading}>TODOS</Text>
+        <Text style={[styles.heading]}>TODOS</Text>
         <CustomButton
           onPress={openBottomSheet}
           customStyles={styles.headerAddButton}
@@ -115,68 +214,3 @@ export function TodoList({}: TodoListProps): ReactNode {
     </View>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1, // full screen
-    padding: 16,
-    display: 'flex',
-    flexDirection: 'column',
-    justifyContent: 'space-between',
-  },
-  header: {
-    display: 'flex',
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    width: '100%',
-    alignItems: 'center',
-    marginBottom: 16,
-
-    fontSize: 24,
-    fontWeight: 'bold',
-    textAlign: 'center',
-  },
-  headerAddButton: {
-    display: 'flex',
-    alignItems: 'center',
-    justifyContent: 'center',
-    borderRadius: 100,
-    backgroundColor: '#007AFF',
-    width: 32,
-    height: 32,
-  },
-  headerAddButtonText: {
-    fontSize: 20,
-    fontWeight: 'bold',
-    color: '#fff',
-  },
-  heading: {
-    fontSize: 24,
-    fontWeight: 'bold',
-    textAlign: 'center',
-  },
-  list: {
-    flex: 1,
-  },
-  item: {
-    padding: 16,
-    marginBottom: 8,
-    backgroundColor: '#f2f2f2',
-    borderRadius: 8,
-    display: 'flex',
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'flex-start',
-  },
-  itemContent: {
-    display: 'flex',
-    flexDirection: 'column',
-    flexGrow: 1,
-    flexShrink: 1,
-    rowGap: 4,
-  },
-  removeButton: {
-    color: '#333',
-    fontSize: 16,
-  },
-});

@@ -7,6 +7,8 @@ import {
   View,
   TouchableWithoutFeedback,
 } from 'react-native';
+import { useTheme } from '../hooks/useTheme';
+import { COLORS } from '../styles/consts';
 
 interface BottomSheetProps {
   visible: boolean;
@@ -29,8 +31,64 @@ export function BottomSheet({
   onAction,
   actionLabel = 'Save',
 }: BottomSheetProps) {
-  const sheetHeight = SCREEN_HEIGHT * heightPercent;
   const translateY = useRef(new Animated.Value(SCREEN_HEIGHT)).current;
+  const theme = useTheme();
+  const sheetHeight = SCREEN_HEIGHT * heightPercent;
+
+  const styles = StyleSheet.create({
+    header: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'space-between',
+      paddingBottom: 12,
+      borderBottomWidth: 1,
+      borderColor: theme.borderColor,
+      marginBottom: 12,
+    },
+    headerButton: {
+      paddingHorizontal: 12,
+      paddingVertical: 6,
+      borderRadius: 8,
+    },
+    headerButtonText: {
+      fontSize: 16,
+      color: COLORS.buttonPrimary,
+      fontWeight: 'bold',
+    },
+    headerActionText: {
+      color: COLORS.buttonPrimary,
+    },
+    headerTitle: {
+      flex: 1,
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+    headerTitleText: {
+      fontSize: 18,
+      fontWeight: 'bold',
+      color: theme.textColor,
+    },
+    overlay: {
+      ...StyleSheet.absoluteFillObject,
+      zIndex: 100,
+      justifyContent: 'flex-end',
+    },
+    backdrop: {
+      ...StyleSheet.absoluteFillObject,
+      backgroundColor: 'rgba(0,0,0,0.3)',
+    },
+    sheet: {
+      backgroundColor: theme.backgroundColor,
+      borderTopLeftRadius: 20,
+      borderTopRightRadius: 20,
+      padding: 16,
+      elevation: 10,
+      shadowColor: theme.shadowColor,
+      shadowOffset: { width: 0, height: -2 },
+      shadowOpacity: 0.2,
+      shadowRadius: 8,
+    },
+  });
 
   // Animate in/out
   useEffect(() => {
@@ -93,7 +151,7 @@ export function BottomSheet({
         ]}
         {...panResponder.panHandlers}
       >
-        <View style={styles.header}>
+        <View style={[styles.header]}>
           <TouchableWithoutFeedback onPress={() => handleClose()}>
             <View style={styles.headerButton}>
               <Animated.Text style={styles.headerButtonText}>
@@ -101,8 +159,10 @@ export function BottomSheet({
               </Animated.Text>
             </View>
           </TouchableWithoutFeedback>
-          <View style={styles.headerTitleContainer}>
-            <Animated.Text style={styles.headerTitle}>{title}</Animated.Text>
+          <View style={styles.headerTitle}>
+            <Animated.Text style={[styles.headerTitleText]}>
+              {title}
+            </Animated.Text>
           </View>
           <TouchableWithoutFeedback onPress={onAction}>
             <View style={styles.headerButton}>
@@ -119,58 +179,3 @@ export function BottomSheet({
     </View>
   );
 }
-
-const styles = StyleSheet.create({
-  header: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    paddingBottom: 12,
-    borderBottomWidth: 1,
-    borderColor: '#eee',
-    marginBottom: 12,
-  },
-  headerButton: {
-    paddingHorizontal: 12,
-    paddingVertical: 6,
-    borderRadius: 8,
-  },
-  headerButtonText: {
-    fontSize: 16,
-    color: '#007AFF',
-    fontWeight: 'bold',
-  },
-  headerActionText: {
-    color: '#007AFF',
-  },
-  headerTitleContainer: {
-    flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  headerTitle: {
-    fontSize: 18,
-    fontWeight: 'bold',
-    color: '#222',
-  },
-  overlay: {
-    ...StyleSheet.absoluteFillObject,
-    zIndex: 100,
-    justifyContent: 'flex-end',
-  },
-  backdrop: {
-    ...StyleSheet.absoluteFillObject,
-    backgroundColor: 'rgba(0,0,0,0.3)',
-  },
-  sheet: {
-    backgroundColor: '#fff',
-    borderTopLeftRadius: 20,
-    borderTopRightRadius: 20,
-    padding: 16,
-    elevation: 10,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: -2 },
-    shadowOpacity: 0.2,
-    shadowRadius: 8,
-  },
-});

@@ -1,4 +1,4 @@
-import { StyleSheet, TouchableOpacity } from 'react-native';
+import { TouchableOpacity } from 'react-native';
 
 export interface CustomButtonProps {
   onPress: () => void;
@@ -12,15 +12,8 @@ export function CustomButton({
   customStyles,
 }: CustomButtonProps) {
   return (
-    <TouchableOpacity
-      onPress={onPress}
-      style={[styles.container, customStyles]}
-    >
+    <TouchableOpacity onPress={onPress} style={[customStyles]}>
       {children}
     </TouchableOpacity>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {},
-});

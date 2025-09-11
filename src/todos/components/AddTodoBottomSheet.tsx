@@ -4,6 +4,7 @@ import { Control, Controller, FieldErrors } from 'react-hook-form';
 import { BottomSheet } from '../../shared/components/BottomSheet';
 import { CustomTextInput } from '../../shared/components/CustomInput';
 import { TodoInput } from './todos';
+import { COLORS } from '../../shared/styles/consts';
 
 export interface AddTodoBottomSheetProps {
   bottomSheetOpened: boolean;
@@ -70,6 +71,6 @@ const styles = StyleSheet.create({
     rowGap: 8,
   },
   inputError: {
-    borderColor: '#ee5757ff',
+    borderColor: COLORS.textError,
   },
 });
