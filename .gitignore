@@ -1,3 +1,8 @@
+# vscode
+#
+.history/
+.vscode/
+
 # OSX
 #
 .DS_Store
